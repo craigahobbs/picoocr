@@ -37,8 +37,10 @@ Local Makefile overrides:
 `train/src/tests/`): unittest with `-W error`, pylint, and 100% branch coverage. Its tests run on the CPU, fast, with
 no network: a tiny recipe and network, Pillow's embedded font (`tests/helpers.py`), and mocks for the downloads.
 They need Pillow's Raqm layout, which loads FriBiDi at runtime - on macOS, `brew install fribidi`; on Windows, a
-FriBiDi DLL (`fribidi.dll`, `fribidi-0.dll`, or `libfribidi-0.dll`) in the DLL search order (otherwise each render
-warns that Raqm is unavailable, an error under `-W error`).
+FriBiDi DLL (`fribidi.dll`, `fribidi-0.dll`, or `libfribidi-0.dll`) on the PATH - MinGW64's, in a MinGW64 terminal
+(otherwise each render warns that Raqm is unavailable, an error under `-W error`). On Windows without one (an MSYS
+terminal, say), the root Makefile's `commit-train` skips the training's gate with a notice - the package's own gate
+still runs.
 Local Makefile overrides: `PYTHON_IMAGES_EXCLUDE` (3.11, 3.15), `PYLINT_ARGS` (a comment above each function, not a
 docstring), and `PIP_INSTALL_ARGS` (PyTorch's CPU wheels on Linux).
 

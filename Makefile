@@ -34,10 +34,26 @@ help:
 
 # The training package (train/ - a python-build package, picoocr_train): make commit runs its gate too (its unit tests,
 # pylint, and 100% branch coverage), and make clean cleans it
+#
+# Its tests render with Pillow's Raqm layout, which loads a FriBiDi DLL from the PATH on Windows - MinGW64's
+# libfribidi-0.dll is on the PATH in a MinGW64 terminal but not in an MSYS terminal. Without it, each render warns (an
+# error under -W error), so on Windows without a FriBiDi DLL on the PATH, make commit skips the training's gate with a
+# notice.
+ifeq '$(OS)' 'Windows_NT'
+TRAIN_FRIBIDI := $(shell python3 -c "import ctypes.util; \
+    print(any(ctypes.util.find_library(name) for name in ('fribidi', 'fribidi-0', 'libfribidi-0')))")
+endif
+
 .PHONY: commit-train
 commit: commit-train
 commit-train:
+ifeq '$(OS)$(TRAIN_FRIBIDI)' 'Windows_NTFalse'
+	@echo 'Skipping the training package (train/): no FriBiDi DLL on the PATH - run make commit in a MinGW64 terminal'
+	@echo 'with mingw-w64-x86_64-fribidi installed, or put a FriBiDi DLL (fribidi.dll, fribidi-0.dll, or libfribidi-0.dll)'
+	@echo 'on the PATH'
+else
 	$(MAKE) -C train commit
+endif
 
 clean: clean-train
 .PHONY: clean-train

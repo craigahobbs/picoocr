@@ -64,4 +64,5 @@ make train-install     # into lib/models/
 
 The training renders text with Pillow's Raqm layout, which loads FriBiDi at runtime - on macOS, `brew install fribidi`
 first (Linux distributions and the Docker images have it); on Windows, put a FriBiDi DLL (`fribidi.dll`, `fribidi-0.dll`,
-or `libfribidi-0.dll`) in a directory of the DLL search order.
+or `libfribidi-0.dll`) on the PATH - a MinGW64 terminal with `mingw-w64-x86_64-fribidi` installed has it. Without one, on
+Windows, `make commit` skips the training package's gate with a notice.
