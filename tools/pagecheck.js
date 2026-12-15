@@ -8,7 +8,6 @@
 //
 //     node tools/pagecheck.js build/pages [--model build/train/recognizer.js] [--reference build/train/float.js] [--show]
 
-/* eslint-disable no-console */
 
 import {join, resolve} from 'node:path';
 import {loadRecognizer, recognize} from '../lib/index.js';

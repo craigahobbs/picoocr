@@ -9,7 +9,6 @@
 //
 //     node --jitless tools/bench.js build/pages-dev/page0 [--lines N] [--runs N] [--model build/train/recognizer.js]
 
-/* eslint-disable no-console */
 
 import {MAX_PAGE_SIDE, loadRecognizer} from '../lib/index.js';
 import {binarize, findLines, skewAngle, textComponents} from '../lib/layout.js';

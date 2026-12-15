@@ -7,7 +7,6 @@
 //
 //     node tools/parity.js build/train/recognizer.js build/train/parity.json
 
-/* eslint-disable no-console */
 
 import {decode, forward, loadModel} from '../lib/model.js';
 import {lineInput} from '../lib/image.js';
