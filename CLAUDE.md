@@ -28,7 +28,7 @@ skill before running tests, lint, coverage, or changing the Makefile:
 
 Local Makefile overrides:
 
-- `ESLINT_ARGS` - also `tools/` (not the generated `lib/models/`)
+- `LINT_ARGS` - also `tools/` (not the generated `lib/models/`)
 - `commit` - also runs the training package's gate (`make -C train commit`); `make clean` cleans it too
 
 ## python-build (train/)
