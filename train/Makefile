@@ -33,5 +33,5 @@ clean:
 
 
 # PyTorch's CPU wheels on Linux - PyPI's Linux wheels bundle CUDA (gigabytes, in each test environment); the pins
-# (== 2.14.1) match the CPU index's local versions (2.14.1+cpu)
+# (== 2.15.0) match the CPU index's local versions (2.15.0+cpu)
 PIP_INSTALL_ARGS := $(PIP_INSTALL_ARGS) $(if $(filter Linux,$(shell uname -s)),--extra-index-url https://download.pytorch.org/whl/cpu)

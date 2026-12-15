@@ -1,5 +1,7 @@
 # PicoOCR
 
+[![Responsible Maintenance](https://craigahobbs.github.io/responsible-maintenance/badge.svg)](https://craigahobbs.github.io/responsible-maintenance/)
+
 PicoOCR reads the text of page photos in pure JavaScript. A small neural network recognizes each text line, and its
 weights are part of the code - no network requests, no files to fetch, no WebAssembly, no dependencies. Import it and
 it works, in the browser (a page or a Web Worker), offline, or in Node.
@@ -51,9 +53,9 @@ measurements behind them.
 
 ## Development
 
-PicoOCR is a [javascript-build](https://github.com/craigahobbs/javascript-build#readme) package; its training
-(`train/`, the Python package `picoocr_train`) is a [python-build](https://github.com/craigahobbs/python-build#readme)
-package:
+PicoOCR is developed using [javascript-build](https://github.com/craigahobbs/javascript-build#readme); its training
+(`train/`, the Python package `picoocr_train`) is developed using
+[python-build](https://github.com/craigahobbs/python-build#readme):
 
 ~~~
 make commit            # tests, lint, docs, 100% coverage - and the training package's gate
