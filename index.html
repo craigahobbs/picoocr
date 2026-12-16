@@ -44,6 +44,7 @@
 
     <section>
         <article><h1>PicoOCR</h1>
+<p><a href="https://craigahobbs.github.io/responsible-maintenance/"><img src="https://craigahobbs.github.io/responsible-maintenance/badge.svg" alt="Responsible Maintenance"></a></p>
 <p>PicoOCR reads the text of page photos in pure JavaScript. A small neural network recognizes each text line, and its
 weights are part of the code - no network requests, no files to fetch, no WebAssembly, no dependencies. Import it and
 it works, in the browser (a page or a Web Worker), offline, or in Node.</p>
@@ -82,9 +83,9 @@ the lines put in reading order (columns, and the titles that span them) and para
 <p><a href="DESIGN.md">DESIGN.md</a> is the design: the training and inference plan, the limits chosen and why, and the
 measurements behind them.</p>
 <h2>Development</h2>
-<p>PicoOCR is a <a href="https://github.com/craigahobbs/javascript-build#readme">javascript-build</a> package; its training
-(<code>train/</code>, the Python package <code>picoocr_train</code>) is a <a href="https://github.com/craigahobbs/python-build#readme">python-build</a>
-package:</p>
+<p>PicoOCR is developed using <a href="https://github.com/craigahobbs/javascript-build#readme">javascript-build</a>; its training
+(<code>train/</code>, the Python package <code>picoocr_train</code>) is developed using
+<a href="https://github.com/craigahobbs/python-build#readme">python-build</a>:</p>
 <pre class="prettyprint source"><code>make commit            # tests, lint, docs, 100% coverage - and the training package's gate
 make train             # train the recognizer (build/train/run)
 make train-export      # its best checkpoint as build/train/recognizer.js, checked against the package (make parity)
