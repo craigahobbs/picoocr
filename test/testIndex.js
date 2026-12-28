@@ -3,9 +3,8 @@
 
 import * as recognizer from '../lib/models/recognizer.js';
 import {MAX_PAGE_SIDE, ORIENTATIONS, loadRecognizer, pageOrientation, pageText, recognize} from '../lib/index.js';
-import {Buffer} from 'node:buffer';
+import {fixtureImage, makeModule} from './helpers.js';
 import {strict as assert} from 'node:assert';
-import {makeModule} from './helpers.js';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
@@ -94,23 +93,6 @@ test('pageText', () => {
     assert.equal(pageText(lines), 'One\ntwo\n\nThree');
     assert.equal(pageText([]), '');
 });
-
-
-// The text line fixture (test/fixtures/line.json) as an RGBA image, flipped
-const fixture = JSON.parse(readFileSync(new URL('fixtures/line.json', import.meta.url), 'utf-8'));
-function fixtureImage(horizontal, vertical) {
-    const {width, height} = fixture;
-    const gray = Buffer.from(fixture.gray, 'base64');
-    const data = new Uint8ClampedArray(width * height * 4);
-    for (let row = 0; row < height; row++) {
-        for (let column = 0; column < width; column++) {
-            const value = gray[(vertical ? height - 1 - row : row) * width + (horizontal ? width - 1 - column : column)];
-            data.fill(value, (row * width + column) * 4, (row * width + column) * 4 + 3);
-            data[(row * width + column) * 4 + 3] = 255;
-        }
-    }
-    return {width, height, data};
-}
 
 
 test('recognize, orientation', () => {

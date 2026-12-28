@@ -19,8 +19,9 @@ $(eval $(call WGET, https://craigahobbs.github.io/javascript-build/jsdoc.json))
 include Makefile.base
 
 
-# The development tools are linted too; the generated model module (lib/models/) isn't
+# The development tools are linted and covered, too; the generated model module (lib/models/) isn't linted
 LINT_ARGS := $(LINT_ARGS) tools/ --ignore-pattern 'lib/models/**'
+COVER_ARGS := $(COVER_ARGS) --test-coverage-include='tools/**'
 
 
 clean:

@@ -17,7 +17,8 @@ runtime dependencies, no network, no files. [DESIGN.md](DESIGN.md) is the design
   books `books.json`
 - `tools/` - `parity.js` (the package against the training's port and PyTorch - make parity), `pagecheck.js` (the
   package reading test pages - `picoocr_train.pages`), `bench.js` (the inference benchmark - a test page read as
-  `recognize` reads it, each stage timed, and its text's hash)
+  `recognize` reads it, each stage timed, and its text's hash) - tested in `test/tools/`, each one's `main` and its
+  command line
 - `downloads/` - gitignored: the pinned fonts and books, fetched by the training
 
 ## javascript-build
@@ -30,7 +31,7 @@ simplifying code, or preparing a release:
 
 Local Makefile overrides:
 
-- `LINT_ARGS` - also `tools/` (not the generated `lib/models/`)
+- `LINT_ARGS`, `COVER_ARGS` - also `tools/` (and `LINT_ARGS` not the generated `lib/models/`)
 - `commit` - also runs the training package's gate (`make -C train commit`); `make clean` cleans it too
 
 ## python-build (train/)

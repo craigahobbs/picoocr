@@ -16,7 +16,7 @@ import process from 'node:process';
 
 
 // The edit distance of two strings (one row at a time)
-export function editDistance(first, second) {
+function editDistance(first, second) {
     let previous = Int32Array.from({'length': second.length + 1}, (_value, ix) => ix);
     let current = new Int32Array(second.length + 1);
     for (let ix = 1; ix <= first.length; ix++) {
@@ -37,7 +37,8 @@ function words(text) {
 }
 
 
-async function main(args) {
+// Main
+export async function main(args) {
     const [dir] = args;
     const modelIndex = args.indexOf('--model');
     const model = modelIndex === -1 ? loadRecognizer() : loadRecognizer(await import(resolve(args[modelIndex + 1])));
@@ -89,4 +90,6 @@ async function main(args) {
 }
 
 
-await main(process.argv.slice(2));
+if (import.meta.main) {
+    await main(process.argv.slice(2));
+}

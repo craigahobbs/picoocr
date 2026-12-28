@@ -75,7 +75,8 @@ function run(model, image, maxLines) {
 }
 
 
-async function main(args) {
+// Main
+export async function main(args) {
     const [pagePath] = args;
     const maxLines = option(args, '--lines', Infinity);
     const runs = option(args, '--runs', 3);
@@ -100,4 +101,6 @@ async function main(args) {
 }
 
 
-await main(process.argv.slice(2));
+if (import.meta.main) {
+    await main(process.argv.slice(2));
+}

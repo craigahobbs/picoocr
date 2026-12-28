@@ -32,7 +32,8 @@ function maxDifference(first, second) {
 }
 
 
-async function main([modulePath, parityPath]) {
+// Main - the exit status is 1 if they differ
+export async function main([modulePath, parityPath]) {
     const model = loadModel(await import(resolve(modulePath)));
     const parity = JSON.parse(readFileSync(parityPath, 'utf-8'));
     let failed = false;
@@ -59,4 +60,6 @@ async function main([modulePath, parityPath]) {
 }
 
 
-await main(process.argv.slice(2));
+if (import.meta.main) {
+    await main(process.argv.slice(2));
+}
