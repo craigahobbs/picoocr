@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (2026-12-28)
+
+- [d63ad97](https://github.com/craigahobbs/picoocr/commit/d63ad97) - remove c8 - make cover uses Node's built-in test coverage \(javascript-build\); test a title and a wider caption across the columns
+
+- [36116d1](https://github.com/craigahobbs/picoocr/commit/36116d1) - the training's numpy 2.5.5 and torch 2.15.0; the project follows Responsible Maintenance - the README's badge and CLAUDE.md's section; CLAUDE.md reads the build skill for dependencies, optimizing, simplifying, and releases too
+
+- [963c65e](https://github.com/craigahobbs/picoocr/commit/963c65e) - simple-esm-lint 1.0
+
 ## 1.0.1 (2026-12-15)
 
 - [903cdd8](https://github.com/craigahobbs/picoocr/commit/903cdd8) - PicoOCR 1.0.1 - the package is linted with simple-lint; the eslint dev dependencies are removed
