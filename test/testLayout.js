@@ -186,6 +186,12 @@ test('readingOrder', () => {
     ]);
     assert.deepEqual(ordered.map((ordered_) => ordered_.paragraph), [true, true, false, false, true, true, false]);
 
+    // A title and a wider caption across the columns - read in order down the page, not by width
+    const caption = line(80, 310, 920, 340);
+    assert.deepEqual(readingOrder([caption, ...right, title, ...left], 20).map((ordered_) => [ordered_.x0, ordered_.y0]), [
+        [100, 50], [100, 120], [100, 160], [100, 200], [100, 260], [520, 125], [520, 165], [80, 310]
+    ]);
+
     // Two pieces of a row (no column gap between them, the right one taller) - read left to right
     const row = readingOrder([line(60, 8, 100, 32), line(10, 10, 55, 30), line(10, 40, 100, 60)], 20);
     assert.deepEqual(row.map((ordered_) => [ordered_.x0, ordered_.paragraph]), [[10, true], [60, false], [10, false]]);
